@@ -32,7 +32,7 @@ main{max-width:900px;margin:-56px auto 0;padding:0 16px 60px;position:relative;z
 .tile:before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14)}
 .tile:after{content:"";position:absolute;right:30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.09)}
 .tile .n{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.1em}
-.tile .em{font-size:38px;line-height:1;position:absolute;right:20px;top:18px;z-index:1}
+.tile .em{position:absolute;right:18px;top:16px;z-index:1;width:84px;border-radius:8px;transform:rotate(6deg);box-shadow:0 14px 24px -8px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.35);transition:transform .25s}.tile:hover .em{transform:rotate(2deg) scale(1.05)}.tile h3,.tile .ar{max-width:calc(100% - 100px)}.cont{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:12px;margin-bottom:16px;box-shadow:var(--sh);border:1px solid var(--line)}.cont img{width:54px;border-radius:8px;flex:none}.cont div{flex:1;min-width:0}.cont small{color:var(--mut);display:block}.cont b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cont span{font-weight:800;color:var(--acc);font-size:22px}.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700}.stage img.z{width:190%;max-width:none}.stage{overflow-x:auto}
 .tile h3{margin:0;font-size:22px;line-height:1.2;position:relative;z-index:1}
 .tile .ar{direction:rtl;text-align:left;opacity:.9;font-size:15px;margin-top:2px;position:relative;z-index:1}
 .tile .foot{display:flex;justify-content:space-between;align-items:end;font-size:13px;font-weight:600;position:relative;z-index:1}
@@ -78,20 +78,20 @@ function home(){
   app.innerHTML=`<header class="hero"><div class="wrap"><div class="bar"><div class="logo"><b>&#129463;</b>DENTAL STUDY</div><button class="mode" onclick="toggleDark();home()" aria-label="Dark mode">${st.dark?'&#9728;':'&#9790;'}</button></div>
   <h1>Mohamed<br><span>Sheta</span></h1><p>Your dental notes in one place. Pick a subject and keep reading where you stopped.</p>
   <div class="stats"><span class="pill">${S.length} subjects</span><span class="pill">${total} pages</span><span class="pill">PDF download</span></div></div></header>
-  <main><div class="grid">${S.map((s,i)=>{const p=st.pos[s.slug]||0,pc=Math.round(100*(p+(p>0?1:0))/s.pages.length);return `<a class="tile" href="#/${s.slug}" style="background:linear-gradient(145deg,${s.c1},${s.c2})"><div class="n">0${i+1}</div><div class="em">${s.icon}</div><div><h3>${s.title}</h3><div class="ar">${s.ar}</div></div><div><div class="foot"><span>${s.pages.length} pages</span><span>${p>0?'Continue, page '+(p+1):'Start reading'} &rsaquo;</span></div><div class="prog"><i style="width:${pc}%"></i></div></div></a>`}).join('')}</div>
+  <main>${(()=>{const l=S.filter(s=>st.pos[s.slug]>0).sort((a,b)=>(st.t&&st.t[b.slug]||0)-(st.t&&st.t[a.slug]||0))[0];return l?`<a class="cont" href="#/${l.slug}"><img src="${l.cover}" alt=""><div><small>Continue reading</small><b>${l.title}</b><small>Page ${st.pos[l.slug]+1} of ${l.pages.length}</small></div><span>&rsaquo;</span></a>`:''})()}<div class="grid">${S.map((s,i)=>{const p=st.pos[s.slug]||0,pc=Math.round(100*(p+(p>0?1:0))/s.pages.length);return `<a class="tile" href="#/${s.slug}" style="background:linear-gradient(145deg,${s.c1},${s.c2})"><div class="n">0${i+1}</div><img class="em" src="${s.cover}" alt=""><div><h3>${s.title}</h3><div class="ar">${s.ar}</div></div><div><div class="foot"><span>${s.pages.length} pages</span><span>${p>0?'Continue, page '+(p+1):'Start reading'} &rsaquo;</span></div><div class="prog"><i style="width:${pc}%"></i></div></div></a>`}).join('')}</div>
   <div class="note">The explanations come from general references, not your course notes. If your doctor says something different, your doctor comes first.</div></main>`;
   window.scrollTo(0,0);
 }
 let cs=null,cp=0;
 function reader(slug,p){
   const s=S.find(x=>x.slug===slug);if(!s){location.hash='';return}
-  cs=s;cp=Math.max(0,Math.min(p==null?(st.pos[slug]||0):p,s.pages.length-1));st.pos[slug]=cp;sv();
+  cs=s;cp=Math.max(0,Math.min(p==null?(st.pos[slug]||0):p,s.pages.length-1));st.pos[slug]=cp;st.t=st.t||{};st.t[slug]=Date.now();sv();
   document.title=s.title+' | Mohamed Sheta';document.querySelector('meta[name=theme-color]').content=s.c1;
   const g=`linear-gradient(145deg,${s.c1},${s.c2})`;
   app.innerHTML=`<div class="rhead" style="background:${g}"><div class="rrow"><a class="ib" href="#/" aria-label="Back">&lsaquo;</a><div class="rt"><b>${s.icon} ${s.title}</b><small dir="rtl">${s.ar}</small></div><button class="ib" onclick="toggleDark();reader('${slug}',cp)" aria-label="Dark mode">${st.dark?'&#9728;':'&#9790;'}</button></div><div class="rprog"><i style="width:${100*(cp+1)/s.pages.length}%"></i></div></div>
   <div class="stage" id="stage"><img id="im" src="${s.pages[cp]}" alt="${s.title} page ${cp+1}"></div>
   <div class="nav"><div class="nrow"><button class="nb" style="background:${g}" id="pv" ${cp===0?'disabled':''}>&lsaquo; Prev</button><button class="cnt" id="ct">${cp+1} / ${s.pages.length}</button><button class="nb" style="background:${g}" id="nx" ${cp===s.pages.length-1?'disabled':''}>Next &rsaquo;</button></div></div>`;
-  $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('ct').onclick=openSheet;
+  $('im').onclick=e=>e.target.classList.toggle('z');$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('ct').onclick=openSheet;
   if(cp+1<s.pages.length)new Image().src=s.pages[cp+1];
   window.scrollTo(0,0);
 }
