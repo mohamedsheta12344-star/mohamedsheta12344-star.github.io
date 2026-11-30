@@ -32,7 +32,7 @@ main{max-width:900px;margin:-56px auto 0;padding:0 16px 60px;position:relative;z
 .tile:before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14)}
 .tile:after{content:"";position:absolute;right:30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.09)}
 .tile .n{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.1em}
-.tile .em{position:absolute;right:18px;top:16px;z-index:1;width:84px;border-radius:8px;transform:rotate(6deg);box-shadow:0 14px 24px -8px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.35);transition:transform .25s}.tile:hover .em{transform:rotate(2deg) scale(1.05)}.tile h3,.tile .ar{max-width:calc(100% - 100px)}.cont{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:12px;margin-bottom:16px;box-shadow:var(--sh);border:1px solid var(--line)}.cont img{width:54px;border-radius:8px;flex:none}.cont div{flex:1;min-width:0}.cont small{color:var(--mut);display:block}.cont b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cont span{font-weight:800;color:var(--acc);font-size:22px}.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700}.stage img.z{width:190%;max-width:none}.stage{overflow-x:auto}
+.tile .em{position:absolute;right:18px;top:16px;z-index:1;width:84px;border-radius:8px;transform:rotate(6deg);box-shadow:0 14px 24px -8px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.35);transition:transform .25s}.tile:hover .em{transform:rotate(2deg) scale(1.05)}.tile h3,.tile .ar{max-width:calc(100% - 100px)}.cont{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:12px;margin-bottom:16px;box-shadow:var(--sh);border:1px solid var(--line)}.cont img{width:54px;border-radius:8px;flex:none}.cont div{flex:1;min-width:0}.cont small{color:var(--mut);display:block}.cont b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cont span{font-weight:800;color:var(--acc);font-size:22px}.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700}.stage{overflow-x:auto}
 .tile h3{margin:0;font-size:22px;line-height:1.2;position:relative;z-index:1}
 .tile .ar{direction:rtl;text-align:left;opacity:.9;font-size:15px;margin-top:2px;position:relative;z-index:1}
 .tile .foot{display:flex;justify-content:space-between;align-items:end;font-size:13px;font-weight:600;position:relative;z-index:1}
@@ -45,13 +45,13 @@ main{max-width:900px;margin:-56px auto 0;padding:0 16px 60px;position:relative;z
 .ib{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;flex:none;display:grid;place-items:center}
 .rt{flex:1;min-width:0}.rt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{opacity:.85}
 .rprog{height:3px;background:rgba(255,255,255,.25);max-width:900px;margin:10px auto 0;border-radius:3px;overflow:hidden}.rprog i{display:block;height:100%;background:#fff;width:0;transition:width .2s}
-.stage{max-width:900px;margin:0 auto;padding:16px 12px calc(110px + env(safe-area-inset-bottom));touch-action:pan-y}
-.stage img{width:100%;display:block;border-radius:14px;background:#fff;box-shadow:var(--sh);border:1px solid var(--line)}
+.stage{max-width:900px;margin:0 auto;padding:16px 12px calc(110px + env(safe-area-inset-bottom));touch-action:pan-x pan-y pinch-zoom}
+.stage img{width:calc(var(--zm,1)*100%);max-width:none;display:block;border-radius:14px;background:#fff;box-shadow:var(--sh);border:1px solid var(--line)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .nrow{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .nb{flex:1;padding:13px;border-radius:14px;border:0;font-weight:700;cursor:pointer;color:#fff;font-size:15px}
 .nb:disabled{opacity:.35}
-.cnt{flex:none;min-width:86px;text-align:center;font-weight:700;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink)}
+.zb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}.cnt{flex:none;min-width:86px;text-align:center;font-weight:700;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink)}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
 .sheet.on{display:flex}
 .panel{background:var(--card);width:100%;max-height:78vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));max-width:900px;margin:0 auto}
@@ -90,11 +90,12 @@ function reader(slug,p){
   const g=`linear-gradient(145deg,${s.c1},${s.c2})`;
   app.innerHTML=`<div class="rhead" style="background:${g}"><div class="rrow"><a class="ib" href="#/" aria-label="Back">&lsaquo;</a><div class="rt"><b>${s.icon} ${s.title}</b><small dir="rtl">${s.ar}</small></div><button class="ib" onclick="toggleDark();reader('${slug}',cp)" aria-label="Dark mode">${st.dark?'&#9728;':'&#9790;'}</button></div><div class="rprog"><i style="width:${100*(cp+1)/s.pages.length}%"></i></div></div>
   <div class="stage" id="stage"><img id="im" src="${s.pages[cp]}" alt="${s.title} page ${cp+1}"></div>
-  <div class="nav"><div class="nrow"><button class="nb" style="background:${g}" id="pv" ${cp===0?'disabled':''}>&lsaquo; Prev</button><button class="cnt" id="ct">${cp+1} / ${s.pages.length}</button><button class="nb" style="background:${g}" id="nx" ${cp===s.pages.length-1?'disabled':''}>Next &rsaquo;</button></div></div>`;
-  $('im').onclick=e=>e.target.classList.toggle('z');$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('ct').onclick=openSheet;
+  <div class="nav"><div class="nrow"><button class="nb" style="background:${g}" id="pv" ${cp===0?'disabled':''}>&lsaquo; Prev</button><button class="zb" id="zo" aria-label="Zoom out">&minus;</button><button class="cnt" id="ct">${cp+1} / ${s.pages.length}</button><button class="zb" id="zi" aria-label="Zoom in">+</button><button class="nb" style="background:${g}" id="nx" ${cp===s.pages.length-1?'disabled':''}>Next &rsaquo;</button></div></div>`;
+  zm=zm||1;document.documentElement.style.setProperty('--zm',zm);$('zi').onclick=()=>setZ(zm+0.5);$('zo').onclick=()=>setZ(zm-0.5);$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('ct').onclick=openSheet;
   if(cp+1<s.pages.length)new Image().src=s.pages[cp+1];
   window.scrollTo(0,0);
 }
+let zm=1;function setZ(v){zm=Math.max(1,Math.min(4,v));document.documentElement.style.setProperty('--zm',zm)}
 function go(d){const n=cp+d;if(!cs||n<0||n>=cs.pages.length)return;reader(cs.slug,n)}
 function openSheet(){
   const s=cs;$('panel').innerHTML=`<h4>Jump to page</h4><div class="pg">${s.pages.map((_,i)=>`<button class="${i===cp?'on':''}" style="${i===cp?'background:'+s.c1:''}" data-i="${i}">${i+1}</button>`).join('')}</div><a class="dl" href="${s.pdf}" download>&#8681; Download PDF</a>`;
@@ -104,7 +105,7 @@ function openSheet(){
 $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')};
 document.addEventListener('keydown',e=>{if(!cs||!location.hash.startsWith('#/'+cs.slug))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 let x0=null;document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});let y0=0;
-document.addEventListener('touchend',e=>{if(x0==null||!cs||!document.getElementById('stage'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)go(dx<0?1:-1)});
+document.addEventListener('touchend',e=>{if(x0==null||!cs||!document.getElementById('stage'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if((window.visualViewport&&visualViewport.scale>1.05)||zm>1)return;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)go(dx<0?1:-1)});
 function route(){const h=location.hash.replace(/^#\/?/,'');if(h)reader(h);else{cs=null;home()}}
 window.onhashchange=route;route();
 </script>
