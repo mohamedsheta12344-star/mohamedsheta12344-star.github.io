@@ -4,141 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohamed Sheta | Dental Study</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0b1f1d">
 <style>
-:root{--bg:#f4f7f6;--card:#fff;--ink:#12302d;--mut:#5d7673;--teal:#0f766e;--teal2:#14b8a6;--soft:#e3f2ef;--line:#dbe7e4;--gold:#c8962e;--r:18px}
+:root{--bg:#f3f6f5;--card:#fff;--ink:#0f2a27;--mut:#617a77;--line:#dce7e4;--acc:#0f766e;--sh:0 12px 32px -16px rgba(10,50,45,.35)}
+body.dark{--bg:#0b1514;--card:#13211f;--ink:#e8f3f1;--mut:#8fa9a5;--line:#223633;--acc:#2dd4bf;--sh:0 12px 32px -16px #000}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;line-height:1.5;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;line-height:1.5;transition:background .25s,color .25s}
 a{color:inherit;text-decoration:none}
-.hero{background:linear-gradient(135deg,#0b5c56,#0f766e 55%,#14b8a6);color:#fff;padding:44px 20px 70px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
-.hero:before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
-.wrap{max-width:880px;margin:0 auto;position:relative;z-index:1}
-.hero small{letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-size:12px}
-.hero h1{margin:8px 0 6px;font-size:clamp(32px,7vw,48px);font-weight:800;letter-spacing:-.02em}
-.hero p{margin:0;opacity:.9;max-width:520px}
-main.wrap{margin-top:-40px;padding:0 16px}
-.grid{display:grid;gap:14px;grid-template-columns:1fr}
+button{font:inherit;color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(30px + env(safe-area-inset-top)) 22px 92px;background:radial-gradient(900px 400px at 85% -10%,#2dd4bf55,transparent),radial-gradient(700px 400px at -10% 110%,#0ea5e955,transparent),linear-gradient(160deg,#06312d,#0b4f49 60%,#0f766e)}
+.wrap{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:14px;opacity:.95}
+.logo b{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:17px}
+.mode{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);cursor:pointer;font-size:17px;color:#fff}
+.hero h1{margin:0;font-size:clamp(36px,9vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(90deg,#99f6e4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:14px 0 0;max-width:480px;opacity:.85;font-size:16px}
+.stats{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600}
+main{max-width:900px;margin:-56px auto 0;padding:0 16px 60px;position:relative;z-index:2}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 2px 0 rgba(15,118,110,.04),0 10px 30px -14px rgba(15,60,56,.25);border:1px solid var(--line)}
-.subj{display:flex;gap:14px;align-items:center;transition:transform .15s}
-.subj:active{transform:scale(.98)}
-@media(hover:hover){.subj:hover{transform:translateY(-3px)}}
-.ico{flex:none;width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:26px}
-.subj h3{margin:0;font-size:17px}
-.subj .ar{color:var(--mut);font-size:14px;direction:rtl;text-align:left}
-.meta{color:var(--mut);font-size:13px;margin-top:4px}
-.bar{height:5px;border-radius:5px;background:var(--soft);margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal2);width:0}
-.chev{margin-left:auto;color:var(--teal);font-size:22px}
-.top{display:flex;align-items:center;gap:10px;margin:20px 0 14px}
-.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-weight:600;color:var(--teal);cursor:pointer;font-size:14px}
-h2{margin:6px 0 2px;font-size:26px}
-.sub{color:var(--mut);margin:0 0 6px}
-.tabs{display:flex;gap:6px;background:#e6efed;padding:5px;border-radius:14px;margin:16px 0}
-.tab{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;color:var(--mut);cursor:pointer;border:0;background:none;font-size:15px}
-.tab.on{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.clip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;border:1px solid transparent}
-.clip+.clip{margin-top:2px}
-.clip:hover{background:#f1f8f6}
-.clip.on{background:var(--soft);border-color:#b8ddd6}
-.clip .n{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--teal)}
-.clip.on .n{background:var(--teal);color:#fff;border-color:var(--teal)}
-.clip .t{flex:1;font-weight:600}
-.clip .t span{display:block;font-weight:400;color:var(--mut);font-size:13px}
-.lang{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--teal)}
-.lang.ar{color:var(--gold);border-color:#ecd9ac}
-.done{color:var(--teal2);font-weight:800}
-.pages img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15px}
-.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line)}
-.note{font-size:13px;color:var(--mut);margin-top:22px;padding:12px 14px;background:#fff;border-radius:12px;border:1px dashed #b9d0cc}
-.player{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;z-index:9}
-.player.show{display:block}
-.pin{max-width:880px;margin:0 auto}
-.ptitle{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;gap:10px}
-.ptitle span:last-child{color:var(--mut);font-weight:500;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--teal);margin:2px 0}
-.ctrl{display:flex;align-items:center;justify-content:center;gap:10px}
-.cb{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--teal);font-size:18px;cursor:pointer;font-weight:700}
-.cb.main{width:54px;height:54px;background:var(--teal);color:#fff;font-size:22px}
-.spd{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-weight:700;color:var(--teal);cursor:pointer;font-size:13px}
+.tile{position:relative;border-radius:22px;overflow:hidden;color:#fff;padding:20px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);transition:transform .18s}
+.tile:active{transform:scale(.98)}
+@media(hover:hover){.tile:hover{transform:translateY(-4px)}}
+.tile:before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14)}
+.tile:after{content:"";position:absolute;right:30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.09)}
+.tile .n{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.1em}
+.tile .em{font-size:38px;line-height:1;position:absolute;right:20px;top:18px;z-index:1}
+.tile h3{margin:0;font-size:22px;line-height:1.2;position:relative;z-index:1}
+.tile .ar{direction:rtl;text-align:left;opacity:.9;font-size:15px;margin-top:2px;position:relative;z-index:1}
+.tile .foot{display:flex;justify-content:space-between;align-items:end;font-size:13px;font-weight:600;position:relative;z-index:1}
+.tile .prog{height:5px;border-radius:5px;background:rgba(255,255,255,.28);margin-top:10px;overflow:hidden;position:relative;z-index:1}
+.tile .prog i{display:block;height:100%;background:#fff;border-radius:5px}
+.note{margin-top:22px;padding:14px 16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13px}
+/* reader */
+.rhead{position:sticky;top:0;z-index:5;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px}
+.rrow{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;flex:none;display:grid;place-items:center}
+.rt{flex:1;min-width:0}.rt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{opacity:.85}
+.rprog{height:3px;background:rgba(255,255,255,.25);max-width:900px;margin:10px auto 0;border-radius:3px;overflow:hidden}.rprog i{display:block;height:100%;background:#fff;width:0;transition:width .2s}
+.stage{max-width:900px;margin:0 auto;padding:16px 12px calc(110px + env(safe-area-inset-bottom));touch-action:pan-y}
+.stage img{width:100%;display:block;border-radius:14px;background:#fff;box-shadow:var(--sh);border:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nrow{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nb{flex:1;padding:13px;border-radius:14px;border:0;font-weight:700;cursor:pointer;color:#fff;font-size:15px}
+.nb:disabled{opacity:.35}
+.cnt{flex:none;min-width:86px;text-align:center;font-weight:700;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-height:78vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));max-width:900px;margin:0 auto}
+.panel h4{margin:0 0 12px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.pg button{padding:12px 0;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700;cursor:pointer}
+.pg button.on{color:#fff;border-color:transparent}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:13px;border-radius:14px;border:1px solid var(--line);font-weight:700}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <small>Dental study</small>
-  <h1>Mohamed Sheta</h1>
-  <p>Six subjects. Read the notes, listen in order (English, then Arabic), pick up where you left off.</p>
-</div></header>
-<main class="wrap" id="app"></main>
-
-<div class="player" id="player"><div class="pin">
-  <div class="ptitle"><span id="ptitle"></span><span id="ptime"></span></div>
-  <input type="range" id="seek" min="0" max="1000" value="0">
-  <div class="ctrl">
-    <button class="spd" id="spd">1x</button>
-    <button class="cb" id="back10" aria-label="Back 10 seconds">-10</button>
-    <button class="cb" id="prev" aria-label="Previous">&#9198;</button>
-    <button class="cb main" id="play" aria-label="Play or pause">&#9654;</button>
-    <button class="cb" id="next" aria-label="Next">&#9197;</button>
-    <button class="cb" id="fwd10" aria-label="Forward 10 seconds">+10</button>
-  </div>
-</div></div>
-<audio id="au" preload="none"></audio>
+<div id="app"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script src="data.js"></script>
 <script>
-const S=window.SUBJECTS, app=document.getElementById('app'), au=document.getElementById('au');
-const $=id=>document.getElementById(id);
-const load=()=>{try{return JSON.parse(localStorage.getItem('sheta')||'{}')}catch(e){return{}}};
-const save=o=>{try{localStorage.setItem('sheta',JSON.stringify(o))}catch(e){}};
-let st=load(); st.done=st.done||{}; st.pos=st.pos||{};
-let cur=null; // {slug,i}
-const fmt=s=>{if(!isFinite(s))return'0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const doneCount=s=>s.clips.filter(c=>st.done[c]).length;
+const S=window.SUBJECTS,app=document.getElementById('app'),$=id=>document.getElementById(id);
+const ld=()=>{try{return JSON.parse(localStorage.getItem('sheta2')||'{}')}catch(e){return{}}};
+let st=ld();st.pos=st.pos||{};const sv=()=>{try{localStorage.setItem('sheta2',JSON.stringify(st))}catch(e){}};
+if(st.dark)document.body.classList.add('dark');
+function toggleDark(){st.dark=!st.dark;document.body.classList.toggle('dark',st.dark);sv()}
 function home(){
-  document.title='Mohamed Sheta | Dental Study';
-  app.innerHTML='<div class="grid">'+S.map(s=>{
-    const d=doneCount(s),p=Math.round(100*d/s.clips.length);
-    return `<a class="card subj" href="#/${s.slug}"><div class="ico">${s.icon}</div><div style="flex:1;min-width:0"><h3>${s.title}</h3><div class="ar">${s.ar}</div><div class="meta">${s.pages.length} pages · ${s.clips.length} audio clips · ${d}/${s.clips.length} heard</div><div class="bar"><i style="width:${p}%"></i></div></div><div class="chev">&rsaquo;</div></a>`}).join('')+'</div><div class="note">The explanations come from general references, not your course notes. If your doctor says something different, your doctor comes first.</div>';
-}
-function subject(slug,tab){
-  const s=S.find(x=>x.slug===slug); if(!s){location.hash='';return}
-  tab=tab||'audio'; document.title=s.title+' | Mohamed Sheta';
-  const clipHtml=s.clips.map((c,i)=>{const ar=/-AR\.mp3$/.test(c);return `<div class="clip${cur&&cur.slug===slug&&cur.i===i?' on':''}" data-i="${i}"><div class="n">${i+1}</div><div class="t">${ar?'Arabic':'English'}<span>Part ${Math.floor(i/2)+1}</span></div>${st.done[c]?'<span class="done">&#10003;</span>':''}<span class="lang ${ar?'ar':''}">${ar?'AR':'EN'}</span></div>`}).join('');
-  app.innerHTML=`<div class="top"><a class="back" href="#/">&lsaquo; All subjects</a></div>
-  <div class="card"><h2>${s.icon} ${s.title}</h2><p class="sub" dir="rtl" style="text-align:left">${s.ar}</p>
-  <div class="tabs"><button class="tab ${tab==='audio'?'on':''}" data-t="audio">Audio</button><button class="tab ${tab==='notes'?'on':''}" data-t="notes">Notes</button></div>
-  <div id="body">${tab==='audio'?`<div style="margin-bottom:10px"><button class="btn" id="startb">&#9654; ${st.pos[slug]!=null?'Continue':'Start'} from ${st.pos[slug]!=null?'clip '+(st.pos[slug]+1):'the beginning'}</button></div>${clipHtml}`:`<p style="margin-top:0"><a class="btn ghost" href="${s.pdf}" download>&#8681; Download PDF</a></p><div class="pages">${s.pages.map((p,i)=>`<img loading="lazy" src="${p}" alt="${s.title} page ${i+1}">`).join('')}</div>`}</div></div>`;
-  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>subject(slug,b.dataset.t));
-  app.querySelectorAll('.clip').forEach(el=>el.onclick=()=>play(slug,+el.dataset.i));
-  const sb=$('startb'); if(sb) sb.onclick=()=>play(slug,st.pos[slug]!=null?st.pos[slug]:0);
+  document.title='Mohamed Sheta | Dental Study';document.querySelector('meta[name=theme-color]').content='#0b4f49';
+  const total=S.reduce((a,s)=>a+s.pages.length,0);
+  app.innerHTML=`<header class="hero"><div class="wrap"><div class="bar"><div class="logo"><b>&#129463;</b>DENTAL STUDY</div><button class="mode" onclick="toggleDark();home()" aria-label="Dark mode">${st.dark?'&#9728;':'&#9790;'}</button></div>
+  <h1>Mohamed<br><span>Sheta</span></h1><p>Your dental notes in one place. Pick a subject and keep reading where you stopped.</p>
+  <div class="stats"><span class="pill">${S.length} subjects</span><span class="pill">${total} pages</span><span class="pill">PDF download</span></div></div></header>
+  <main><div class="grid">${S.map((s,i)=>{const p=st.pos[s.slug]||0,pc=Math.round(100*(p+(p>0?1:0))/s.pages.length);return `<a class="tile" href="#/${s.slug}" style="background:linear-gradient(145deg,${s.c1},${s.c2})"><div class="n">0${i+1}</div><div class="em">${s.icon}</div><div><h3>${s.title}</h3><div class="ar">${s.ar}</div></div><div><div class="foot"><span>${s.pages.length} pages</span><span>${p>0?'Continue, page '+(p+1):'Start reading'} &rsaquo;</span></div><div class="prog"><i style="width:${pc}%"></i></div></div></a>`}).join('')}</div>
+  <div class="note">The explanations come from general references, not your course notes. If your doctor says something different, your doctor comes first.</div></main>`;
   window.scrollTo(0,0);
 }
-function route(){const h=location.hash.replace(/^#\/?/,''); h?subject(h):home()}
-function play(slug,i){
-  const s=S.find(x=>x.slug===slug); if(i<0||i>=s.clips.length)return;
-  cur={slug,i}; au.src=s.clips[i]; au.playbackRate=+($('spd').dataset.v||1); au.play();
-  st.pos[slug]=i; save(st);
-  $('player').classList.add('show');
-  $('ptitle').textContent=`${s.title} · clip ${i+1}/${s.clips.length} · ${/AR\.mp3$/.test(s.clips[i])?'Arabic':'English'}`;
-  if(location.hash==='#/'+slug) document.querySelectorAll('.clip').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
-  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:`Clip ${i+1}: ${/AR\.mp3$/.test(s.clips[i])?'Arabic':'English'}`,artist:'Mohamed Sheta',album:s.title});navigator.mediaSession.setActionHandler('nexttrack',()=>play(slug,i+1));navigator.mediaSession.setActionHandler('previoustrack',()=>play(slug,i-1))}
+let cs=null,cp=0;
+function reader(slug,p){
+  const s=S.find(x=>x.slug===slug);if(!s){location.hash='';return}
+  cs=s;cp=Math.max(0,Math.min(p==null?(st.pos[slug]||0):p,s.pages.length-1));st.pos[slug]=cp;sv();
+  document.title=s.title+' | Mohamed Sheta';document.querySelector('meta[name=theme-color]').content=s.c1;
+  const g=`linear-gradient(145deg,${s.c1},${s.c2})`;
+  app.innerHTML=`<div class="rhead" style="background:${g}"><div class="rrow"><a class="ib" href="#/" aria-label="Back">&lsaquo;</a><div class="rt"><b>${s.icon} ${s.title}</b><small dir="rtl">${s.ar}</small></div><button class="ib" onclick="toggleDark();reader('${slug}',cp)" aria-label="Dark mode">${st.dark?'&#9728;':'&#9790;'}</button></div><div class="rprog"><i style="width:${100*(cp+1)/s.pages.length}%"></i></div></div>
+  <div class="stage" id="stage"><img id="im" src="${s.pages[cp]}" alt="${s.title} page ${cp+1}"></div>
+  <div class="nav"><div class="nrow"><button class="nb" style="background:${g}" id="pv" ${cp===0?'disabled':''}>&lsaquo; Prev</button><button class="cnt" id="ct">${cp+1} / ${s.pages.length}</button><button class="nb" style="background:${g}" id="nx" ${cp===s.pages.length-1?'disabled':''}>Next &rsaquo;</button></div></div>`;
+  $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('ct').onclick=openSheet;
+  if(cp+1<s.pages.length)new Image().src=s.pages[cp+1];
+  window.scrollTo(0,0);
 }
-au.onended=()=>{const s=S.find(x=>x.slug===cur.slug);st.done[s.clips[cur.i]]=1;st.pos[cur.slug]=Math.min(cur.i+1,s.clips.length-1);save(st);if(cur.i+1<s.clips.length)play(cur.slug,cur.i+1);else $('play').innerHTML='&#9654;'};
-au.onplay=()=>$('play').innerHTML='&#10074;&#10074;';
-au.onpause=()=>$('play').innerHTML='&#9654;';
-au.ontimeupdate=()=>{if(au.duration){$('seek').value=1000*au.currentTime/au.duration;$('ptime').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}};
-$('seek').oninput=e=>{if(au.duration)au.currentTime=au.duration*e.target.value/1000};
-$('play').onclick=()=>au.paused?au.play():au.pause();
-$('next').onclick=()=>cur&&play(cur.slug,cur.i+1);
-$('prev').onclick=()=>cur&&play(cur.slug,cur.i-1);
-$('back10').onclick=()=>au.currentTime=Math.max(0,au.currentTime-10);
-$('fwd10').onclick=()=>au.currentTime=au.currentTime+10;
-const speeds=[1,1.25,1.5,0.75];
-$('spd').onclick=()=>{const b=$('spd');const n=speeds[(speeds.indexOf(+(b.dataset.v||1))+1)%speeds.length];b.dataset.v=n;b.textContent=n+'x';au.playbackRate=n};
-window.onhashchange=route; route();
+function go(d){const n=cp+d;if(!cs||n<0||n>=cs.pages.length)return;reader(cs.slug,n)}
+function openSheet(){
+  const s=cs;$('panel').innerHTML=`<h4>Jump to page</h4><div class="pg">${s.pages.map((_,i)=>`<button class="${i===cp?'on':''}" style="${i===cp?'background:'+s.c1:''}" data-i="${i}">${i+1}</button>`).join('')}</div><a class="dl" href="${s.pdf}" download>&#8681; Download PDF</a>`;
+  $('sheet').classList.add('on');
+  $('panel').querySelectorAll('.pg button').forEach(b=>b.onclick=()=>{$('sheet').classList.remove('on');reader(s.slug,+b.dataset.i)});
+}
+$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(!cs||!location.hash.startsWith('#/'+cs.slug))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let x0=null;document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});let y0=0;
+document.addEventListener('touchend',e=>{if(x0==null||!cs||!document.getElementById('stage'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)go(dx<0?1:-1)});
+function route(){const h=location.hash.replace(/^#\/?/,'');if(h)reader(h);else{cs=null;home()}}
+window.onhashchange=route;route();
 </script>
 </body>
 </html>
